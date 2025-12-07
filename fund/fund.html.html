@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fund Pro Club</title>
+  <link rel="icon" type="image/png" href="logo-removebg-preview.jpg?v=2">
+  <meta name="description" content="Fund Pro Club – balkanski funded betting challenge. Položi challenge, dobiješ kapital za klađenje i zadrži do 90% profita. Drugi pokušaj –50%.">
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-card: #111111;
+      --bg-soft: #151515;
+      --gold: #f5c15b;
+      --gold-soft: #b68b32;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #f97373;
+      --success: #22c55e;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a 0, #050505 45%, #000 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR + MOBILE MENU */
+    header {
+      position: fixed;
+      top:0; left:0; right:0;
+      z-index:80;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.85), transparent);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(245,193,91,0.08);
+    }
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 0;
+    }
+    .nav-left { display:flex; align-items:center; gap:10px; }
+    .nav-logo-text {
+      font-size:14px;
+      font-weight:600;
+    }
+    .nav-links {
+      display:flex;
+      gap:22px;
+      font-size:14px;
+      color:var(--text-muted);
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-cta {
+      padding:8px 16px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--gold),#ffe08a);
+      color:#111827;
+      font-size:13px;
+      font-weight:600;
+      box-shadow:0 0 20px rgba(245,193,91,0.35);
+      transition:transform .18s ease, box-shadow .18s ease;
+      white-space:nowrap;
+    }
+    .nav-cta:hover {
+      transform:translateY(-1px);
+      box-shadow:0 0 26px rgba(245,193,91,0.55);
+    }
+
+    .nav-right {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .hamburger {
+      display:none;
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.5);
+      background:rgba(15,23,42,0.7);
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+    .hamburger-line {
+      width:16px;
+      height:2px;
+      background:#e5e7eb;
+      position:relative;
+      transition:transform .2s ease, background .2s ease;
+    }
+    .hamburger-line::before,
+    .hamburger-line::after {
+      content:"";
+      position:absolute;
+      left:0;
+      width:16px;
+      height:2px;
+      background:#e5e7eb;
+      transition:transform .2s ease, top .2s ease, opacity .2s ease;
+    }
+    .hamburger-line::before { top:-5px; }
+    .hamburger-line::after { top:5px; }
+    .hamburger.active .hamburger-line {
+      background:transparent;
+    }
+    .hamburger.active .hamburger-line::before {
+      top:0;
+      transform:rotate(45deg);
+    }
+    .hamburger.active .hamburger-line::after {
+      top:0;
+      transform:rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display:none;
+      flex-direction:column;
+      gap:10px;
+      padding:10px 20px 14px;
+      background:#020617;
+      border-bottom:1px solid rgba(31,41,55,0.8);
+      font-size:14px;
+    }
+    .mobile-menu a {
+      color:var(--text-muted);
+    }
+    .mobile-menu a:hover {
+      color:var(--gold);
+    }
+
+    /* HERO */
+    .hero { padding-top:86px; padding-bottom:60px; }
+    .hero-grid {
+      display:grid;
+      grid-template-columns:minmax(0,2fr) minmax(0,1.7fr);
+      gap:40px;
+      align-items:center;
+    }
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(245,193,91,0.35);
+      font-size:11px;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      margin-bottom:14px;
+    }
+    .eyebrow span {
+      background:rgba(245,193,91,0.15);
+      padding:2px 8px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:10px;
+    }
+    h1 { font-size:40px; line-height:1.18; margin-bottom:16px; }
+    h1 strong { color:var(--gold); }
+    .hero-sub {
+      color:var(--text-muted);
+      max-width:520px;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+    .hero-cta-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .btn-primary {
+      padding:11px 22px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--gold),#ffe08a);
+      color:#111827;
+      font-size:14px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      box-shadow:0 0 18px rgba(245,193,91,0.35);
+    }
+    .btn-primary:hover {
+      transform:translateY(-1px) scale(1.01);
+      filter:brightness(1.05);
+      box-shadow:0 0 26px rgba(245,193,91,0.6);
+    }
+    .btn-ghost {
+      padding:10px 20px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.4);
+      color:var(--text-main);
+      font-size:13px;
+      cursor:pointer;
+      transition:background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .btn-ghost:hover {
+      background:rgba(15,23,42,0.7);
+      border-color:var(--gold);
+      transform:translateY(-1px);
+    }
+    .hero-note { font-size:11px; color:var(--text-muted); }
+    .hero-note strong { color:var(--gold); }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, rgba(245,193,91,0.18), transparent 55%),
+                  linear-gradient(to bottom right, #111111, #050505);
+      border-radius:24px;
+      padding:18px 18px 16px;
+      border:1px solid rgba(245,193,91,0.3);
+      box-shadow:0 0 40px rgba(0,0,0,0.8);
+    }
+    .hero-top-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+      gap:10px;
+    }
+    .hero-logo-text { font-size:13px; color:var(--text-muted); }
+    .timer-badge {
+      background:rgba(239,68,68,0.12);
+      border-radius:999px;
+      padding:4px 10px;
+      border:1px solid rgba(248,113,113,0.5);
+      font-size:10px;
+      color:#fecaca;
+      white-space:nowrap;
+    }
+    .timer-badge span { font-weight:600; color:#fca5a5; }
+    .timer-display {
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .timer-box {
+      flex:1;
+      background:#000;
+      border-radius:14px;
+      padding:8px 0;
+      border:1px solid rgba(148,163,184,0.35);
+      text-align:center;
+    }
+    .timer-value { font-size:16px; font-weight:700; }
+    .timer-label { font-size:10px; text-transform:uppercase; color:var(--text-muted); }
+    .discount-strip {
+      background:linear-gradient(to right, rgba(245,193,91,0.2), rgba(24,24,27,0.7));
+      border-radius:12px;
+      padding:8px 10px;
+      font-size:11px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:12px;
+      gap:10px;
+    }
+    .discount-strip strong { color:var(--gold); }
+
+    .hero-stats {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:8px;
+      font-size:11px;
+    }
+    .hero-stat-card {
+      background:#000;
+      border-radius:12px;
+      padding:9px;
+      border:1px solid rgba(31,41,55,0.8);
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .hero-stat-card:hover {
+      transform:translateY(-2px);
+      box-shadow:0 0 22px rgba(15,23,42,0.9);
+      border-color:rgba(245,193,91,0.5);
+    }
+    .hero-stat-value {
+      font-size:15px;
+      font-weight:600;
+      color:var(--gold);
+    }
+    .hero-stat-label { color:var(--text-muted); }
+
+    /* SECTIONS */
+    section { padding:40px 0; }
+    .section-title { font-size:24px; margin-bottom:8px; }
+    .section-sub {
+      font-size:13px;
+      color:var(--text-muted);
+      max-width:520px;
+    }
+
+    /* HOW IT WORKS */
+    .steps-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-top:24px;
+    }
+    .step-card {
+      background:var(--bg-card);
+      border-radius:18px;
+      padding:14px 12px;
+      border:1px solid rgba(31,41,55,0.9);
+      box-shadow:0 0 16px rgba(245,193,91,0.18);
+      position:relative;
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .step-card::before {
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at top, rgba(245,193,91,0.18), transparent 55%);
+      opacity:0.4;
+      pointer-events:none;
+    }
+    .step-card:hover {
+      transform:translateY(-3px);
+      box-shadow:0 0 26px rgba(245,193,91,0.25);
+      border-color:rgba(245,193,91,0.6);
+    }
+    .step-pill {
+      width:24px;
+      height:24px;
+      border-radius:999px;
+      border:1px solid rgba(245,193,91,0.9);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:11px;
+      color:var(--gold);
+      margin-bottom:8px;
+      box-shadow:0 0 10px rgba(245,193,91,0.6);
+      background:#000;
+    }
+    .step-title { font-size:13px; margin-bottom:5px; }
+    .step-text { font-size:12px; color:var(--text-muted); }
+
+    /* PACKAGES */
+    .packages {
+      background:radial-gradient(circle at top,#18181b 0,#020617 55%,#000 100%);
+    }
+    .packages-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:16px;
+      margin-bottom:22px;
+      flex-wrap:wrap;
+    }
+    .small-note {
+      font-size:11px;
+      color:var(--text-muted);
+      text-align:right;
+    }
+    .small-note strong { color:var(--gold); }
+    .package-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:14px;
+    }
+    .card {
+      background:rgba(15,15,15,0.9);
+      border-radius:18px;
+      padding:14px 12px 16px;
+      border:1px solid rgba(31,41,55,0.9);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      position:relative;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s.ease;
+    }
+    .card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 0 30px rgba(15,23,42,0.95);
+      border-color:rgba(245,193,91,0.5);
+    }
+    .card.highlight {
+      border:1px solid rgba(245,193,91,0.9);
+      box-shadow:0 0 40px rgba(245,193,91,0.25);
+      background:radial-gradient(circle at top, rgba(245,193,91,0.15), #050505 55%);
+    }
+    .tag-bestseller {
+      position:absolute;
+      top:8px;
+      right:8px;
+      font-size:10px;
+      padding:4px 8px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--gold),#fde68a);
+      color:#111827;
+      font-weight:700;
+      text-transform:uppercase;
+    }
+    .pkg-name {
+      font-size:13px;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      color:var(--text-muted);
+    }
+    .pkg-capital { font-size:18px; font-weight:700; }
+    .price-row {
+      display:flex;
+      align-items:baseline;
+      gap:6px;
+      margin-top:5px;
+    }
+    .old-price {
+      font-size:12px;
+      color:var(--danger);
+      text-decoration:line-through;
+    }
+    .new-price {
+      font-size:17px;
+      font-weight:700;
+      color:var(--gold);
+    }
+    .price-note { font-size:11px; color:var(--text-muted); }
+    .pkg-list {
+      margin-top:8px;
+      list-style:none;
+      font-size:11px;
+      color:var(--text-muted);
+    }
+    .pkg-list li { margin-bottom:3px; }
+    .pkg-list li::before {
+      content:"• ";
+      color:var(--gold);
+    }
+    .btn-buy {
+      margin-top:9px;
+      width:100%;
+      padding:8px 0;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:13px;
+      font-weight:600;
+      background:linear-gradient(135deg,var(--gold),#ffe08a);
+      color:#111827;
+      transition:transform .18s ease, box-shadow .18s.ease, filter .18s ease;
+      box-shadow:0 0 18px rgba(245,193,91,0.3);
+    }
+    .btn-buy:hover {
+      transform:translateY(-1px);
+      filter:brightness(1.06);
+      box-shadow:0 0 26px rgba(245,193,91,0.7);
+    }
+
+    /* BOXES */
+    .two-col {
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:20px;
+      margin-top:24px;
+    }
+    .box {
+      background:var(--bg-card);
+      border-radius:18px;
+      padding:16px 14px;
+      border:1px solid rgba(31,41,55,0.85);
+      font-size:13px;
+      color:var(--text-muted);
+      transition:transform .18s ease, box-shadow .18s.ease, border-color .18s ease;
+    }
+    .box h3 {
+      font-size:16px;
+      margin-bottom:8px;
+      color:var(--text-main);
+    }
+    .box:hover {
+      transform:translateY(-2px);
+      box-shadow:0 0 24px rgba(15,23,42,0.9);
+      border-color:rgba(245,193,91,0.5);
+    }
+    .box ul { list-style:none; margin-top:8px; }
+    .box ul li { margin-bottom:6px; }
+    .pill {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 9px;
+      border-radius:999px;
+      border:1px solid rgba(245,193,91,0.5);
+      font-size:11px;
+      color:var(--gold);
+    }
+
+    /* RULES TABLE */
+    #rules-table-wrapper {
+      margin-top:18px;
+      padding:12px;
+      border-radius:18px;
+      background:radial-gradient(circle at top, rgba(245,193,91,0.15), #020617 60%);
+      border:1px solid rgba(245,193,91,0.5);
+      box-shadow:0 0 24px rgba(245,193,91,0.25);
+    }
+    #rules-table-title {
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:var(--gold);
+      margin-bottom:6px;
+    }
+    #rules-table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:11px;
+    }
+    #rules-table th,
+    #rules-table td {
+      border:1px solid rgba(30,41,59,0.9);
+      padding:5px;
+    }
+    #rules-table thead th {
+      background:#020617;
+      color:var(--gold);
+      font-weight:600;
+    }
+    #rules-table tbody tr:nth-child(odd) {
+      background:rgba(15,23,42,0.9);
+    }
+    #rules-table tbody tr:nth-child(even) {
+      background:rgba(15,23,42,0.7);
+    }
+    #rules-table tbody tr:hover {
+      background:rgba(245,193,91,0.12);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top:1px solid rgba(31,41,55,0.9);
+      background:#020617;
+      padding:16px 0 22px;
+      margin-top:30px;
+      font-size:11px;
+      color:var(--text-muted);
+    }
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .footer-links { display:flex; gap:12px; }
+    .footer-links a:hover { color:var(--gold); }
+
+    /* DASHBOARD STYLES */
+    .form-section {
+      background:rgba(15,15,15,0.9);
+      border:1px solid rgba(245,193,91,0.4);
+      border-radius:18px;
+      padding:16px 14px;
+      margin-top:18px;
+    }
+    .form-section h3 { font-size:17px; margin-bottom:4px; }
+    .form-section input,
+    .form-section select,
+    .form-section button {
+      padding:9px 11px;
+      margin:5px 0;
+      border-radius:10px;
+      border:none;
+      font-size:13px;
+      width:100%;
+    }
+    .form-section input,
+    .form-section select {
+      background:#111827;
+      color:#e5e7eb;
+      border:1px solid #374151;
+    }
+    .form-section button {
+      background:linear-gradient(135deg,var(--gold),#ffe08a);
+      color:#111827;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s.ease, filter .18s ease;
+      box-shadow:0 0 16px rgba(245,193,91,0.25);
+    }
+    .form-section button:hover {
+      transform:translateY(-1px);
+      filter:brightness(1.05);
+      box-shadow:0 0 22px rgba(245,193,91,0.55);
+    }
+    .fpc-admin-card {
+      background:#020617;
+      border-radius:12px;
+      border:1px solid #374151;
+      padding:8px 10px;
+      font-size:12px;
+    }
+    .fpc-admin-list {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:8px;
+      margin-top:8px;
+    }
+    .hidden { display:none !important; }
+
+    /* FAQ ACCORDION */
+    .faq-accordion {
+      margin-top:14px;
+    }
+    .faq-item {
+      border-radius:14px;
+      border:1px solid #374151;
+      background:#020617;
+      margin-bottom:6px;
+      overflow:hidden;
+    }
+    .faq-question {
+      width:100%;
+      text-align:left;
+      padding:9px 12px;
+      background:none;
+      border:none;
+      outline:none;
+      color:#e5e7eb;
+      cursor:pointer;
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .faq-question span.icon {
+      font-weight:700;
+      color:var(--gold);
+      margin-left:10px;
+      transition:transform 0.25s ease;
+    }
+    .faq-answer {
+      padding:0 12px 8px;
+      font-size:12px;
+      color:var(--text-muted);
+      opacity:0;
+      transform:translateY(-4px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    }
+    .faq-item.active .faq-answer {
+      opacity:1;
+      transform:translateY(0);
+    }
+    .faq-item.active .faq-question span.icon {
+      transform:rotate(45deg);
+    }
+
+    /* SCROLL REVEAL ANIMACIJE */
+    .reveal {
+      opacity:0;
+      transform:translateY(20px);
+      transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
+    }
+    .reveal.show {
+      opacity:1;
+      transform:none;
+    }
+    .reveal-delay-1 { transition-delay:0.08s; }
+    .reveal-delay-2 { transition-delay:0.16s; }
+    .reveal-delay-3 { transition-delay:0.24s; }
+    .reveal-delay-4 { transition-delay:0.32s; }
+
+    /* RESPONSIVE – TABLET & MOBITEL */
+    @media (max-width:960px){
+      .hero-grid{
+        grid-template-columns:minmax(0,1fr);
+        gap:24px;
+      }
+      .hero-right{order:-1;}
+      h1{font-size:32px;}
+      .hero-sub{font-size:13px;}
+      .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .two-col{grid-template-columns:minmax(0,1fr);}
+    }
+
+    @media (max-width:768px){
+      .hero{padding-top:86px; padding-bottom:42px;}
+      h1{font-size:28px;}
+      .hero-grid{gap:18px;}
+      .hero-right{padding:14px;}
+      .timer-box{padding:6px 0;}
+      .discount-strip{flex-direction:column; align-items:flex-start;}
+      .steps-grid{grid-template-columns:minmax(0,1fr);}
+      .package-grid{grid-template-columns:minmax(0,1fr);}
+      .section-title{font-size:22px;}
+      .section-sub{font-size:13px;}
+      #rules-table{font-size:10px;}
+      .container{padding:0 16px;}
+      .footer-row{flex-direction:column; align-items:flex-start;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      .nav-cta{display:none;}
+      .mobile-menu{display:flex;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav reveal">
+    <div class="nav-left">
+      <div class="nav-logo-text">Fund Pro Club</div>
+    </div>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#how">Kako radi</a>
+        <a href="#stats">Statistika</a>
+        <a href="#packages">Paketi</a>
+        <a href="#rules">Pravila</a>
+        <a href="#full-faq">FAQ</a>
+        <a href="#fpc-dashboard">Challenge</a>
+      </nav>
+      <a href="https://wa.me/38762032968?text=Zdravo%2C%20zelim%20info%20o%20affiliate%20programu%20za%20Fund%20Pro%20Club" class="btn-ghost" style="font-size:12px;">Affiliate</a>
+      <a href="#packages" class="nav-cta">Započni challenge</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Otvori meni">
+        <div class="hamburger-line"></div>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how" onclick="closeMobileMenu()">Kako radi</a>
+    <a href="#stats" onclick="closeMobileMenu()">Statistika</a>
+    <a href="#packages" onclick="closeMobileMenu()">Challenge paketi</a>
+    <a href="#rules" onclick="closeMobileMenu()">Pravila</a>
+    <a href="#full-faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="#fpc-dashboard" onclick="closeMobileMenu()">Challenge</a>
+    <a href="https://wa.me/38762032968?text=Zdravo%2C%20zelim%20info%20o%20affiliate%20programu%20za%20Fund%20Pro%20Club" onclick="closeMobileMenu()">Affiliate</a>
+    <a href="#packages" onclick="closeMobileMenu()" style="color:var(--gold);font-weight:600;">Započni challenge</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">
+          <span>-50% DRUGI POKUŠAJ</span>
+          FUNDED BETTING CHALLENGE
+        </div>
+        <h1>
+          Podigni svoje <strong>klađenje</strong><br>
+          na nivo <strong>fundiranog kapitala</strong>.
+        </h1>
+        <p class="hero-sub">
+          Položi Fund Pro Club Challenge, dobiješ kapital za klađenje, puni profit ide tebi – rizik je na nama.
+          Dizajnirano za ozbiljne tipstere sa Balkana.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#packages"><button class="btn-primary">Pogledaj challenge pakete</button></a>
+          <a href="#how"><button class="btn-ghost">Kako sve funkcioniše</button></a>
+        </div>
+        <p class="hero-note">
+          <strong>Napomena:</strong> Ako ne prođeš challenge, drugi pokušaj na istom paketu dobijaš sa -50% popusta.
+        </p>
+      </div>
+
+      <aside class="hero-right reveal reveal-delay-1">
+        <div class="hero-top-row">
+          <div>
+            <div class="hero-logo-text">Fund Pro Club promo akcija</div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              Limitirani popusti na Bronze, Silver, Gold, Platinum, Diamond i Royal naloge.
+            </div>
+          </div>
+          <div class="timer-badge">
+            Popust završava za <span id="timer-label">48h</span>
+          </div>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-box">
+            <div class="timer-value" id="days">00</div>
+            <div class="timer-label">dana</div>
+          </div>
+          <div class="timer-box">
+            <div class="timer-value" id="hours">00</div>
+            <div class="timer-label">sati</div>
+          </div>
+          <div class="timer-box">
+            <div class="timer-value" id="minutes">00</div>
+            <div class="timer-label">min</div>
+          </div>
+          <div class="timer-box">
+            <div class="timer-value" id="seconds">00</div>
+            <div class="timer-label">sek</div>
+          </div>
+        </div>
+
+        <div class="discount-strip">
+          <div>
+            <strong>-50% DRUGI POKUŠAJ</strong><br>
+            Ako ne prođeš challenge, ponovni pokušaj plaćaš upola manje.
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);text-align:right;">
+            Vrijedi za sve pakete<br>
+            Bronze • Silver • Gold • Platinum • Diamond • Royal
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-card">
+            <div class="hero-stat-value">1.000–50.000€</div>
+            <div class="hero-stat-label">fundirani kapital po nalogu</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value">80–90%</div>
+            <div class="hero-stat-label">profita ide tebi</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value">24h</div>
+            <div class="hero-stat-label">obrada funded naloga</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title reveal">Kako do funded naloga – u 6 koraka</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Challenge je test discipline i profitabilnosti. Kroz jasno definisana pravila simulira se rad sa kapitalom
+        bez rizika tvog novca.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-pill">1</div>
+          <div class="step-title">Izaberi svoj challenge paket</div>
+          <p class="step-text">
+            Bronze, Silver, Gold, Platinum, Diamond ili Royal – prema iskustvu, bankrollu i ambiciji.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-pill">2</div>
+          <div class="step-title">Jednokratna uplata</div>
+          <p class="step-text">
+            Plaćaš kotizaciju za pristup virtualnom računu. Tvoj lični bankroll ne ide u rizik.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-pill">3</div>
+          <div class="step-title">Registracija naloga</div>
+          <p class="step-text">
+            Dobijaš user account, sva pravila i dashboard za praćenje challenge-a.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-pill">4</div>
+          <div class="step-title">Klađenje sa virtualnim novcem</div>
+          <p class="step-text">
+            Radiš kao da igraš sa pravim novcem, ali sav rizik je simuliran – idealno za test strategije.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-pill">5</div>
+          <div class="step-title">Položi challenge</div>
+          <p class="step-text">
+            Dostižeš ciljani profit i ne kršiš pravila maksimalnog dnevnog / ukupnog gubitka.
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-pill">6</div>
+          <div class="step-title">Dobijaš funded nalog</div>
+          <p class="step-text">
+            Dodijeljen ti je pravi kapital za klađenje, ti zadržavaš 80–90% profita, a Fund Pro Club preuzima rizik.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="container">
+      <h2 class="section-title reveal">Statistika Fund Pro Club-a</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Brojke se stalno mijenjaju, ali trend je jasan – sve više članova, payout-a i uspješno položenih challenge-a.
+      </p>
+      <div class="hero-stats" style="margin-top:18px;">
+        <div class="hero-stat-card reveal reveal-delay-1">
+          <div class="hero-stat-value counter" data-target="1000000">0</div>
+          <div class="hero-stat-label">generisanog profita za naše članove</div>
+        </div>
+        <div class="hero-stat-card reveal reveal-delay-2">
+          <div class="hero-stat-value counter" data-target="1000">0</div>
+          <div class="hero-stat-label">članova sa funded nalozima</div>
+        </div>
+        <div class="hero-stat-card reveal reveal-delay-3">
+          <div class="hero-stat-value" id="stat-activation">24h</div>
+          <div class="hero-stat-label">prosječno vrijeme aktivacije funded naloga</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="packages">
+    <div class="container">
+      <div class="packages-header">
+        <div>
+          <h2 class="section-title reveal">Challenge paketi</h2>
+          <p class="section-sub reveal reveal-delay-1">
+            Ti donosiš znanje, Fund Pro Club donosi kapital. Cijene su već snižene – stara cijena je precrtana.
+          </p>
+        </div>
+        <p class="small-note reveal reveal-delay-2">
+          <strong>-50% DRUGI POKUŠAJ:</strong> ako padneš challenge na bilo kom paketu,<br>
+          ponovni pokušaj istog paketa plaćaš upola manje.
+        </p>
+      </div>
+
+      <div class="package-grid">
+        <!-- BRONZE -->
+        <article class="card reveal reveal-delay-1">
+          <div class="pkg-name">BRONZE</div>
+          <div class="pkg-capital">1.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">59€</span>
+            <span class="new-price">29€</span>
+          </div>
+          <div class="price-note">Idealno za testiranje Fund Pro Club sistema.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 12% (120€)</li>
+            <li>Maks. ukupni gubitak: 10% (100€)</li>
+            <li>Maks. dnevni gubitak: 5% (50€)</li>
+            <li>Min. 7 dana klađenja</li>
+            <li>Profit split: 80% ti / 20% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20BRONZE%20challenge.">
+            <button class="btn-buy">Kupi Bronze challenge</button>
+          </a>
+        </article>
+
+        <!-- SILVER -->
+        <article class="card reveal reveal-delay-1">
+          <div class="pkg-name">SILVER</div>
+          <div class="pkg-capital">3.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">69€</span>
+            <span class="new-price">39€</span>
+          </div>
+          <div class="price-note">Za one koji su prerasli početnički nivo.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 10% (300€)</li>
+            <li>Maks. ukupni gubitak: 10% (300€)</li>
+            <li>Maks. dnevni gubitak: 5% (150€)</li>
+            <li>Min. 7 dana klađenja</li>
+            <li>Profit split: 80% ti / 20% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20SILVER%20challenge.">
+            <button class="btn-buy">Kupi Silver challenge</button>
+          </a>
+        </article>
+
+        <!-- GOLD -->
+        <article class="card highlight reveal reveal-delay-2">
+          <div class="tag-bestseller">Najtraženiji</div>
+          <div class="pkg-name">GOLD</div>
+          <div class="pkg-capital">5.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">79€</span>
+            <span class="new-price">49€</span>
+          </div>
+          <div class="price-note">Najbolji odnos cijene, limita i prolaznosti.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 10% (500€)</li>
+            <li>Maks. ukupni gubitak: 9% (450€)</li>
+            <li>Maks. dnevni gubitak: 4% (200€)</li>
+            <li>Min. 5 dana klađenja</li>
+            <li>Profit split: 80% ti / 20% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20GOLD%20challenge.">
+            <button class="btn-buy">Kupi Gold challenge</button>
+          </a>
+        </article>
+
+        <!-- PLATINUM -->
+        <article class="card reveal reveal-delay-2">
+          <div class="pkg-name">PLATINUM</div>
+          <div class="pkg-capital">10.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">109€</span>
+            <span class="new-price">79€</span>
+          </div>
+          <div class="price-note">Za korisnike koji žele maksimum bez ograničenja.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 8% (800€)</li>
+            <li>Maks. ukupni gubitak: 8% (800€)</li>
+            <li>Maks. dnevni gubitak: 4% (400€)</li>
+            <li>Min. 5 dana klađenja</li>
+            <li>Profit split: 90% ti / 10% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20PLATINUM%20challenge.">
+            <button class="btn-buy">Kupi Platinum challenge</button>
+          </a>
+        </article>
+
+        <!-- DIAMOND 20K -->
+        <article class="card reveal reveal-delay-3">
+          <div class="pkg-name">DIAMOND</div>
+          <div class="pkg-capital">20.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">179€</span>
+            <span class="new-price">129€</span>
+          </div>
+          <div class="price-note">Za tipstere koji žele ozbiljan skok u kapitalu.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 8% (1.600€)</li>
+            <li>Maks. ukupni gubitak: 8% (1.600€)</li>
+            <li>Maks. dnevni gubitak: 4% (800€)</li>
+            <li>Min. 5 dana klađenja</li>
+            <li>Profit split: 90% ti / 10% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20DIAMOND%2020K%20challenge.">
+            <button class="btn-buy">Kupi Diamond 20K challenge</button>
+          </a>
+        </article>
+
+        <!-- ROYAL 50K -->
+        <article class="card reveal reveal-delay-4">
+          <div class="pkg-name">ROYAL</div>
+          <div class="pkg-capital">50.000€ funded capital</div>
+          <div class="price-row">
+            <span class="old-price">349€</span>
+            <span class="new-price">249€</span>
+          </div>
+          <div class="price-note">Najviši nivo kapitala za najdisciplinovanije.</div>
+          <ul class="pkg-list">
+            <li>Ciljani profit: 7% (3.500€)</li>
+            <li>Maks. ukupni gubitak: 7% (3.500€)</li>
+            <li>Maks. dnevni gubitak: 3.5% (1.750€)</li>
+            <li>Min. 5 dana klađenja</li>
+            <li>Profit split: 90% ti / 10% FPC</li>
+          </ul>
+          <a href="https://wa.me/38762032968?text=Zdravo,%20zelim%20uplatiti%20ROYAL%2050K%20challenge.">
+            <button class="btn-buy">Kupi Royal 50K challenge</button>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal">Iskustva članova Fund Pro Club-a</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Rezultati i utisci članova koji su prošli Challenge i danas koriste funded naloge za ozbiljno klađenje.
+      </p>
+
+      <div class="steps-grid" style="margin-top:20px;">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-title" style="font-size:15px;margin-bottom:4px;">Luka – Bronze nalog</div>
+          <p class="step-text">
+            “Dugo sam pokušavao sam da skupim ozbiljan kapital. Bronze Challenge mi je bio realan test discipline.
+            Položio sam za 9 dana i već prve sedmice krenuo sa zaradom.”
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-title" style="font-size:15px;margin-bottom:4px;">Damir – Gold nalog</div>
+          <p class="step-text">
+            “Kao iskusnom kladioničaru, Gold mi je dao pravu provjeru. Pravila rizika te tjeraju na disciplinu.
+            Sada imam stabilan dodatni prihod od funded naloga.”
+          </p>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-title" style="font-size:15px;margin-bottom:4px;">Filip – Silver nalog</div>
+          <p class="step-text">
+            “Najviše me kupila brzina procesa. Nakon što sam položio Silver, funded nalog sam
+            dobio u roku od 24h, bez komplikacija i sa jasnom podrškom tima.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES TABLE -->
+  <section id="rules">
+    <div class="container">
+      <h2 class="section-title reveal">Pravila Fund Pro Club Challenge-a</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Pravila su javna i jednostavna. Fokus je na kontroli rizika i konzistentnosti – ne na jednom sretnom tiketu.
+      </p>
+
+      <div id="rules-table-wrapper" class="reveal reveal-delay-2">
+        <div id="rules-table-title">glavni parametri po paketu</div>
+        <div style="overflow-x:auto;">
+          <table id="rules-table">
+            <thead>
+            <tr>
+              <th style="text-align:left;">Karakteristika</th>
+              <th style="text-align:center;">Bronze</th>
+              <th style="text-align:center;">Silver</th>
+              <th style="text-align:center;">Gold</th>
+              <th style="text-align:center;">Platinum</th>
+              <th style="text-align:center;">Diamond</th>
+              <th style="text-align:center;">Royal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>Početni kapital</td>
+              <td style="text-align:center;">1.000€</td>
+              <td style="text-align:center;">3.000€</td>
+              <td style="text-align:center;">5.000€</td>
+              <td style="text-align:center;">10.000€</td>
+              <td style="text-align:center;">20.000€</td>
+              <td style="text-align:center;">50.000€</td>
+            </tr>
+            <tr>
+              <td>Ciljani profit (PT)</td>
+              <td style="text-align:center;">12% (120€)</td>
+              <td style="text-align:center;">10% (300€)</td>
+              <td style="text-align:center;">10% (500€)</td>
+              <td style="text-align:center;">8% (800€)</td>
+              <td style="text-align:center;">8% (1.600€)</td>
+              <td style="text-align:center;">7% (3.500€)</td>
+            </tr>
+            <tr>
+              <td>Max. ukupni gubitak</td>
+              <td style="text-align:center;">10% (100€)</td>
+              <td style="text-align:center;">10% (300€)</td>
+              <td style="text-align:center;">9% (450€)</td>
+              <td style="text-align:center;">8% (800€)</td>
+              <td style="text-align:center;">8% (1.600€)</td>
+              <td style="text-align:center;">7% (3.500€)</td>
+            </tr>
+            <tr>
+              <td>Max. dnevni gubitak</td>
+              <td style="text-align:center;">5% (50€)</td>
+              <td style="text-align:center;">5% (150€)</td>
+              <td style="text-align:center;">4% (200€)</td>
+              <td style="text-align:center;">4% (400€)</td>
+              <td style="text-align:center;">4% (800€)</td>
+              <td style="text-align:center;">3.5% (1.750€)</td>
+            </tr>
+            <tr>
+              <td>Minimalan broj dana klađenja</td>
+              <td style="text-align:center;">7 dana</td>
+              <td style="text-align:center;">7 dana</td>
+              <td style="text-align:center;">5 dana</td>
+              <td style="text-align:center;">5 dana</td>
+              <td style="text-align:center;">5 dana</td>
+              <td style="text-align:center;">5 dana</td>
+            </tr>
+            <tr>
+              <td>Profit split</td>
+              <td style="text-align:center;">80 / 20</td>
+              <td style="text-align:center;">80 / 20</td>
+              <td style="text-align:center;">80 / 20</td>
+              <td style="text-align:center;">90 / 10</td>
+              <td style="text-align:center;">90 / 10</td>
+              <td style="text-align:center;">90 / 10</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATE + SHORT FAQ -->
+  <section id="affiliate">
+    <div class="container">
+      <h2 class="section-title reveal">Affiliate & referral program</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Ako već imaš svoju ekipu tipstera ili publiku, možeš zaraditi free pokušaje dok oni kupuju svoje challenge pakete.
+      </p>
+
+      <div class="two-col">
+        <div class="box reveal reveal-delay-1">
+          <h3>Dovedi 2 člana – dobijaš 1 free pokušaj</h3>
+          <p>
+            Za svaka dva nova člana koja preko tebe kupe bilo koji challenge paket
+            (Bronze, Silver, Gold, Platinum, Diamond ili Royal), dobijaš
+            <strong>1 besplatan pokušaj challenge-a</strong> na istom ili nižem nivou.
+          </p>
+          <ul>
+            <li>Važi za nove korisnike koji prvi put kupuju challenge.</li>
+            <li>Potrebne su 2 potvrđene uplate preko tvog referrala.</li>
+            <li>Free pokušaj se aktivira nakon verifikacije uplata.</li>
+          </ul>
+          <p style="margin-top:8px;">
+            Za prijavu u affiliate program javi se preko WhatsApp-a i napiši da želiš svoj referral link, ili pitaj tim za detaljna pravila.
+          </p>
+        </div>
+
+        <div class="box reveal reveal-delay-2">
+          <h3>Kratki FAQ (sažeto)</h3>
+          <ul>
+            <li>Challenge se igra isključivo sa virtualnim kapitalom.</li>
+            <li>Ne postoje skriveni troškovi osim unaprijed vidljive kotizacije.</li>
+            <li>Drugi pokušaj na istom paketu je uvijek -50%.</li>
+            <li>Profit split se aktivira tek nakon uspješno završenog challenge-a.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL FAQ -->
+  <section id="full-faq">
+    <div class="container">
+      <h2 class="section-title reveal">FAQ – najčešća pitanja</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        Odgovori na pitanja koja dobija Fund Pro Club tim prije i poslije kupovine challenge paketa.
+      </p>
+
+      <div class="faq-accordion reveal reveal-delay-2">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Da li je Fund Pro Club kladionica?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Fund Pro Club nije online kladionica, nego challenge sistem sa virtualnim kapitalom, gdje testiraš svoju strategiju i disciplinu prije dogovora o pravom kapitalu.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Da li se kladim pravim novcem tokom challenge-a?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Ne. Challenge se igra isključivo sa virtualnim kapitalom. Tvoja kotizacija je samo pristup testu i pravilima, ne ide u tikete niti u rizik.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Kako se računa uspješan challenge?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Challenge je uspješan kada dostigneš ciljani profit i cijelo vrijeme poštuješ limite maksimalnog ukupnog i dnevnog gubitka, kao i minimalan broj aktivnih dana klađenja.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Šta dobijam nakon što položim challenge?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Nakon uspješno završenog challenge-a dogovara se funded nalog i profit split model gdje ti dobijaš većinu profita (80–90%), a Fund Pro Club preuzima rizik kapitala i prati rezultate.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Šta ako padnem challenge?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Ako probiješ neki od limita ili ne dođeš do targeta u zadanom periodu, challenge se smatra neuspješnim. Možeš ponovo kupiti isti paket, a drugi pokušaj na istom paketu je uvijek -50% na cijenu.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Koliko traje challenge i ima li vremenski rok?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Svaki paket ima minimalan broj dana klađenja (npr. 5 ili 7 dana). Maksimalni rok može biti ograničen, ali fokus je na disciplinovanom klađenju kroz više dana, ne na jednom tiketu.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Koje sportove i markete smijem igrati tokom challenge-a?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Dozvoljeni sportovi i marketi definišu se u pravilima koja dobiješ na mail prije starta. Fokus je na standardnim ligama i regularnim tržištima, bez “rupe u pravilima” ili zloupotrebe.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Šta se dešava ako tiket bude poništen ili refundiran?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Poništeni i refundirani tiketi tretiraju se prema jasno definisanom pravilniku (npr. ne računaju se u profit/gubitak ili se računaju djelimično). Detaljna pravila dobijaš prije starta challenge-a.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Kako se vrši uplata za challenge pakete?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Uplate se rade putem dogovorenih metoda (kartica, kripto ili lokalni prijenos), nakon što se javiš timu, izabereš paket i dobiješ jasne instrukcije i račun na koji šalješ novac.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Može li bilo ko dobiti funded nalog ili postoji dodatna provjera?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Nakon položenog challenge-a radi se provjera tiketa i poštovanja pravila. Tek nakon potvrde rezultata i interne kontrole odobrava se funded nalog i potpisuje dogovor o profit split modelu.
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;">
+        Ako ovdje nema tvog pitanja, javi se putem maila na
+        <a href="mailto:fundproclub@gmail.com">fundproclub@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FUNDPROCLUB CHALLENGE PANEL -->
+  <section id="fpc-dashboard">
+    <div class="container">
+      <h2 class="section-title reveal">FundProClub Challenge</h2>
+      <p class="section-sub reveal reveal-delay-1">
+        U challenge panel možeš ući tek nakon što izvršiš uplatu za izabrani paket i admin ti ručno odobri pristup.
+      </p>
+
+      <div class="form-section reveal reveal-delay-2">
+        <h3>Pristupi challenge-u</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+          Kada ti admin aktivira pristup, koristi e-mail i paket koji si uplatio. Ako još nisi uplatio, prvo kontaktiraj tim da izabereš paket i dobiješ instrukcije za uplatu.
+        </p>
+        <form id="fpc-access-form">
+          <input type="email" id="fpc-email" placeholder="tvoj.email@example.com">
+          <select id="fpc-package">
+            <option value="">Izaberi paket</option>
+            <option value="BRONZE">Bronze – 1.000€</option>
+            <option value="SILVER">Silver – 3.000€</option>
+            <option value="GOLD">Gold – 5.000€</option>
+            <option value="PLATINUM">Platinum – 10.000€</option>
+            <option value="DIAMOND">Diamond – 20.000€</option>
+            <option value="ROYAL">Royal – 50.000€</option>
+          </select>
+          <button type="submit">Pristupi challenge-u</button>
+        </form>
+
+        <p id="fpc-access-message" style="font-size:12px;color:var(--text-muted);margin-top:6px;"></p>
+
+        <form id="fpc-bet-form" class="hidden" style="margin-top:14px;border-top:1px solid #374151;padding-top:10px;">
+          <h4 style="font-size:14px;margin-bottom:6px;">Unos tiketa</h4>
+          <input type="text" id="fpc-bet" placeholder="Opis tiketa (npr. Real Madrid - pobjeda)">
+          <input type="number" step="0.01" id="fpc-odds" placeholder="Kvota (npr. 1.85)">
+          <input type="number" step="0.01" id="fpc-stake" placeholder="Ulog u € (npr. 50)">
+          <button type="submit">Spremi tiket</button>
+        </form>
+
+        <div id="fpc-user-balance" class="hidden" style="font-size:12px;color:var(--text-muted);margin-top:8px;"></div>
+      </div>
+
+      <div id="fpc-admin-panel" class="form-section hidden" style="margin-top:16px;">
+        <h3>Admin panel – odobrenja i status tiketa</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">
+          Unesi skriveni admin kod u polje e-mail da bi otvorio ovaj panel. Podaci se čuvaju u tvom browseru (demo bez server baze).
+        </p>
+
+        <h4 style="font-size:14px;margin-top:8px;">Korisnici na čekanju</h4>
+        <div id="fpc-pending-list" class="fpc-admin-list"></div>
+
+        <h4 style="font-size:14px;margin-top:14px;">Aktivni korisnici</h4>
+        <div id="fpc-active-list" class="fpc-admin-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div>© <span id="yearSpan"></span> Fund Pro Club. Sva prava pridržana.</div>
+      <div class="footer-links">
+        <a href="#full-faq">FAQ</a>
+        <a href="#fpc-dashboard">Challenge</a>
+        <a href="mailto:fundproclub@gmail.com">fundproclub@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  // Dinamična godina
+  document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+  // TIMER – 48 sati, resetuje se kad istekne
+  (function() {
+    const DURATION_MS = 48 * 60 * 60 * 1000;
+    const KEY = 'fpc_promo_start';
+
+    function getStart() {
+      let start = localStorage.getItem(KEY);
+      if (!start) {
+        start = Date.now();
+        localStorage.setItem(KEY, String(start));
+      } else {
+        start = Number(start);
+      }
+      return start;
+    }
+
+    let start = getStart();
+
+    function updateTimer() {
+      const now = Date.now();
+      let diff = DURATION_MS - (now - start);
+
+      if (diff <= 0) {
+        start = Date.now();
+        localStorage.setItem(KEY, String(start));
+        diff = DURATION_MS;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  })();
+
+  // MOBILE MENU
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobileMenu() {
+    hamburgerBtn.classList.remove('active');
+    mobileMenu.style.display = 'none';
+  }
+  hamburgerBtn.addEventListener('click', () => {
+    const isActive = hamburgerBtn.classList.toggle('active');
+    mobileMenu.style.display = isActive ? 'flex' : 'none';
+  });
+  window.closeMobileMenu = closeMobileMenu;
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // FAQ ACCORDION
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    btn.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  // ANIMACIJA STATISTIKE (samo prve dvije vrijednosti)
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter');
+    const speed = 150;
+
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const increment = target / speed;
+
+      const update = () => {
+        const current = +counter.innerText.replace(/\D/g, '') || 0;
+        if (current < target) {
+          const next = current + increment;
+          if (target >= 1000) {
+            counter.innerText = '€' + Math.floor(next).toLocaleString('de-DE');
+          } else {
+            counter.innerText = Math.floor(next).toString();
+          }
+          requestAnimationFrame(update);
+        } else {
+          if (target >= 1000) {
+            counter.innerText = '€' + target.toLocaleString('de-DE');
+          } else {
+            counter.innerText = target.toString();
+          }
+        }
+      };
+      update();
+    });
+  }
+
+  const statsSection = document.getElementById('stats');
+  let countersStarted = false;
+  if (statsSection) {
+    window.addEventListener('scroll', function() {
+      const rect = statsSection.getBoundingClientRect();
+      if (!countersStarted && rect.top < window.innerHeight && rect.bottom >= 0) {
+        countersStarted = true;
+        animateCounters();
+      }
+    });
+  }
+
+  // USERS u localStorage – da ostanu i poslije refresh-a
+  const USERS_KEY = 'fpc_users';
+
+  function loadUsers() {
+    try {
+      const raw = localStorage.getItem(USERS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveUsers() {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  const PACKAGE_CONFIG = {
+    BRONZE: 1000,
+    SILVER: 3000,
+    GOLD: 5000,
+    PLATINUM: 10000,
+    DIAMOND: 20000,
+    ROYAL: 50000
+  };
+
+  let users = loadUsers();
+  let currentRole = 'user';
+  let currentUser = null;
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+  }
+
+  const accessForm = document.getElementById('fpc-access-form');
+  const emailInput = document.getElementById('fpc-email');
+  const packageSelect = document.getElementById('fpc-package');
+  const accessMessage = document.getElementById('fpc-access-message');
+
+  const userBetForm = document.getElementById('fpc-bet-form');
+  const betInput = document.getElementById('fpc-bet');
+  const oddsInput = document.getElementById('fpc-odds');
+  const stakeInput = document.getElementById('fpc-stake');
+  const userBalanceBox = document.getElementById('fpc-user-balance');
+
+  const adminPanel = document.getElementById('fpc-admin-panel');
+  const pendingList = document.getElementById('fpc-pending-list');
+  const activeList = document.getElementById('fpc-active-list');
+
+  function resetViews() {
+    accessMessage.textContent = '';
+    userBetForm.classList.add('hidden');
+    userBalanceBox.classList.add('hidden');
+    adminPanel.classList.add('hidden');
+  }
+
+  resetViews();
+
+  accessForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const emailVal = emailInput.value.trim();
+    const pkg = packageSelect.value;
+
+    resetViews();
+
+    // skriven admin kod (ne spominje se u placeholderu)
+    if (emailVal === 'admin777') {
+      currentRole = 'admin';
+      currentUser = null;
+      renderAdminPanel();
+      adminPanel.classList.remove('hidden');
+      return;
+    }
+
+    currentRole = 'user';
+    if (!emailVal || !pkg) {
+      accessMessage.textContent = 'Unesi e-mail i izaberi paket.';
+      return;
+    }
+
+    let user = users.find(u => u.email === emailVal && u.package === pkg);
+    if (!user) {
+      user = {
+        id: uid(),
+        email: emailVal,
+        package: pkg,
+        status: 'pending',
+        bets: [],
+        virtualBalance: PACKAGE_CONFIG[pkg] || 0
+      };
+      users.push(user);
+      saveUsers();
+    }
+    currentUser = user;
+
+    if (user.status === 'pending') {
+      accessMessage.textContent = 'Zahtjev je poslan. Čeka se odobrenje admina.';
+    } else if (user.status === 'approved') {
+      showUserBetForm(user);
+    }
+  });
+
+  function showUserBetForm(user) {
+    accessMessage.textContent = 'Odobren ti je pristup challenge-u. Unesi svoj tiket.';
+    userBetForm.classList.remove('hidden');
+    userBalanceBox.classList.remove('hidden');
+    userBalanceBox.textContent = 'Trenutni virtuelni kapital: ' + user.virtualBalance.toFixed(2) + '€';
+  }
+
+  userBetForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+
+    const betName = betInput.value.trim();
+    const odds = parseFloat(oddsInput.value);
+    const stake = parseFloat(stakeInput.value);
+
+    if (!betName || !odds || !stake) return;
+
+    currentUser.bets.push({
+      id: uid(),
+      name: betName,
+      odds,
+      stake,
+      status: 'pending'
+    });
+
+    saveUsers();
+
+    betInput.value = '';
+    oddsInput.value = '';
+    stakeInput.value = '';
+
+    alert('Tiket je zabilježen. Admin će označiti WIN/LOSS.');
+  });
+
+  function renderAdminPanel() {
+    adminPanel.classList.remove('hidden');
+
+    pendingList.innerHTML = '';
+    const pendingUsers = users.filter(u => u.status === 'pending');
+    if (pendingUsers.length === 0) {
+      pendingList.innerHTML = '<p style="font-size:12px;color:#9ca3af;">Nema korisnika na čekanju.</p>';
+    } else {
+      pendingUsers.forEach(u => {
+        const div = document.createElement('div');
+        div.className = 'fpc-admin-card';
+        div.innerHTML = `
+          <div><strong>${u.email}</strong> – paket: ${u.package}</div>
+          <button data-approve="${u.id}" style="margin-top:4px;font-size:11px;padding:5px 8px;border-radius:999px;border:none;background:linear-gradient(135deg,#f5c15b,#ffe08a);color:#111827;font-weight:600;cursor:pointer;">
+            Odobri pristup
+          </button>
+        `;
+        pendingList.appendChild(div);
+      });
+    }
+
+    activeList.innerHTML = '';
+    const activeUsers = users.filter(u => u.status === 'approved');
+    if (activeUsers.length === 0) {
+      activeList.innerHTML = '<p style="font-size:12px;color:#9ca3af;">Nema aktivnih korisnika.</p>';
+    } else {
+      activeUsers.forEach(u => {
+        const userDiv = document.createElement('div');
+        userDiv.className = 'fpc-admin-card';
+        let betsHtml = '';
+
+        if (u.bets.length === 0) {
+          betsHtml = '<p style="font-size:11px;color:#9ca3af;margin-top:4px;">Nema prijavljenih tiketa.</p>';
+        } else {
+          betsHtml = '<ul style="margin-top:6px;list-style:none;padding-left:0;">' +
+            u.bets.map(b => `
+              <li style="margin-bottom:6px;">
+                <strong>${b.name}</strong> – kvota: ${b.odds}, ulog: ${b.stake}€,
+                status: <span>${b.status.toUpperCase()}</span>
+                ${b.status === 'pending' ? `
+                  <button data-bet-win="${b.id}" data-user-id="${u.id}" style="margin-left:6px;font-size:10px;padding:3px 6px;border-radius:999px;border:none;background:#22c55e;color:#020617;cursor:pointer;">WIN</button>
+                  <button data-bet-loss="${b.id}" data-user-id="${u.id}" style="margin-left:4px;font-size:10px;padding:3px 6px;border-radius:999px;border:none;background:#f97373;color:#020617;cursor:pointer;">LOSS</button>
+                ` : ''}
+              </li>
+            `).join('') +
+          '</ul>';
+        }
+
+        userDiv.innerHTML = `
+          <div><strong>${u.email}</strong> – paket: ${u.package}</div>
+          <div style="font-size:11px;margin-top:4px;">Trenutni virtualni kapital: <strong>${u.virtualBalance.toFixed(2)}€</strong></div>
+          ${betsHtml}
+        `;
+        activeList.appendChild(userDiv);
+      });
+    }
+  }
+
+  adminPanel.addEventListener('click', function(e) {
+    const approveId = e.target.getAttribute('data-approve');
+    const betWinId = e.target.getAttribute('data-bet-win');
+    const betLossId = e.target.getAttribute('data-bet-loss');
+
+    if (approveId) {
+      const user = users.find(u => u.id === approveId);
+      if (user) {
+        user.status = 'approved';
+        saveUsers();
+      }
+      renderAdminPanel();
+      return;
+    }
+
+    if (betWinId || betLossId) {
+      const userId = e.target.getAttribute('data-user-id');
+      const user = users.find(u => u.id === userId);
+      if (!user) return;
+      const bet = user.bets.find(b => b.id === (betWinId || betLossId));
+      if (!bet || bet.status !== 'pending') return;
+
+      if (betWinId) {
+        bet.status = 'win';
+        const profit = bet.stake * (bet.odds - 1);
+        user.virtualBalance += profit;
+      } else if (betLossId) {
+        bet.status = 'loss';
+        user.virtualBalance -= bet.stake;
+      }
+
+      saveUsers();
+      renderAdminPanel();
+    }
+  });
+</script>
+</body>
+</html>
